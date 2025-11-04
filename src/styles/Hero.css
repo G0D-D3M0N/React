@@ -1,0 +1,108 @@
+.hero {
+  position: relative;
+  width: 100vw;      /* Full viewport width */
+  height: 100vh;     /* Full viewport height for laptop/desktop */
+  min-height: 600px; /* Ensure it doesn’t get too small on smaller screens */
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #000;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  z-index: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s linear; /* Smooth parallax */
+}
+
+.hero-image,
+.hero-video {
+  width: 90%;
+  height: 100%;
+  object-fit: cover; /* Fill entire section without distortion */
+  object-position: center;
+  filter: brightness(0.6);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.8));
+  z-index: 1;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;   /* a bit wider for laptop screens */
+  padding: 0 20px;    /* small padding on sides */
+  line-height: 1.6;   /* more spacing between lines */
+  animation: fadeInUp 1s ease-out;
+}
+
+/* Headline */
+.hero-text h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem); /* scales for laptop screens */
+  line-height: 1.3;
+}
+.hero-text span {
+  color: #e85a28; /* accent color */
+}
+
+/* CTA Button */
+.click-btn {
+  background: #e85a28;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.click-btn:hover {
+  background: #ff7033;
+  transform: translateY(-3px);
+}
+
+/* Scroll animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Intersection fade */
+[data-animate="fade-up"] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+[data-animate="fade-up"].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile responsive */
+@media (max-width: 1024px) {
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+}
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+}
